@@ -17,7 +17,6 @@ redirect_from:
       <a href="{{ site.author.linkedin | prepend: 'https://www.linkedin.com/in/' }}">LinkedIn</a>
       <a href="{{ site.author.googlescholar }}">Google Scholar</a>
       <a href="{{ base_path }}/files/cv.pdf" download>Download PDF</a>
-      <button type="button" onclick="window.print()">Print CV</button>
     </div>
   </div>
 
@@ -168,8 +167,8 @@ redirect_from:
         <p>TVCG · VRST · UIST · ISMAR / ISMAR-Adjunct · IEEE VR · SIGGRAPH Asia</p>
       </article>
       <article>
-        <h3>Volunteer service</h3>
-        <p>OzCHI 2026 student volunteer · Lebenshilfe Österreich, 2018-2019</p>
+        <h3>Conference service</h3>
+        <p>Student volunteer · OzCHI 2026</p>
       </article>
     </div>
   </section>
