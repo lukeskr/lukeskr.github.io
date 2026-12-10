@@ -5,6 +5,11 @@ var addressPoints = [
     12.355928
   ],
   [
+    "Invited Panelist at XRAG\u201926 \u2013 Agentic AI for Extended Reality<br />IEEE International Symposium on Mixed and Augmented Reality (ISMAR 2026); Bari, Italy",
+    41.1257843,
+    16.8620293
+  ],
+  [
     "Immersive Authoring by Demonstration of Industrial Procedures<br />IEEE International Symposium on Mixed and Augmented Reality (ISMAR), Seattle, USA; ISMAR 2024",
     41.4241653,
     2.1770813
