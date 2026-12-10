@@ -4,8 +4,13 @@ collection: talks
 type: "Invited Panelist"
 permalink: /talks/xrag-26-ismar-2026
 venue: "IEEE International Symposium on Mixed and Augmented Reality (ISMAR 2026)"
-date: 2026-10-14
+date: 2026-10-13
 location: "Bari, Italy"
+photos:
+  - image: talks/xrag1.jpg
+    caption: "Me, at the panel hosted by Lorenzo Stacchio"
+  - image: talks/xrag2.jpg
+    caption: "My copanelists were Sebastian Hubenschmid, X, and Y"
 excerpt: "Invited panelist at the 1st International Workshop on Agentic AI for Extended Reality (XRAG’26), discussing the intersection of artificial intelligence, immersive technologies, and human–AI interaction."
 ---
 

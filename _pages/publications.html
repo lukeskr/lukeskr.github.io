@@ -11,6 +11,19 @@ author_profile: true
 
 {% include base_path %}
 
+<div class="pub-toolbar" data-pub-toolbar hidden>
+  <label class="sr-only" for="pub-search">Search publications</label>
+  <input type="search" id="pub-search" class="pub-search" placeholder="Search titles, venues, co-authors, years…" autocomplete="off">
+  <div class="pub-filters" role="group" aria-label="Filter by publication type">
+    <button type="button" class="pub-filter is-active" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="pub-filter" data-filter="journal" aria-pressed="false">Journal</button>
+    <button type="button" class="pub-filter" data-filter="conference" aria-pressed="false">Conference</button>
+    <button type="button" class="pub-filter" data-filter="poster" aria-pressed="false">Poster</button>
+    <button type="button" class="pub-filter" data-filter="workshop" aria-pressed="false">Workshop</button>
+  </div>
+  <p class="pub-count" aria-live="polite"></p>
+</div>
+
 {% if site.publication_category %}
   {% for category in site.publication_category %}
     {% assign title_shown = false %}
@@ -19,6 +32,7 @@ author_profile: true
         {% continue %}
       {% endif %}
       {% unless title_shown %}
+        <section class="publication-group">
         <h2 class="publication-group-title">{{ category[1].title }}</h2>
         <div class="publication-grid">
         {% assign title_shown = true %}
@@ -27,6 +41,7 @@ author_profile: true
     {% endfor %}
     {% if title_shown %}
       </div>
+      </section>
     {% endif %}
   {% endfor %}
 {% else %}
@@ -35,5 +50,4 @@ author_profile: true
   {% endfor %}
 {% endif %}
 
-
-
+<p class="pub-empty" hidden>No publications match that search.</p>

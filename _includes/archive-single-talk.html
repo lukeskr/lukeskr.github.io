@@ -1,10 +1,17 @@
 {% include base_path %}
 
-{% if post.header.teaser %}
-  {% capture teaser %}{{ post.header.teaser }}{% endcapture %}
-{% else %}
-  {% assign teaser = site.teaser %}
-{% endif %}
+{%- comment -%} Thumbnail: first photo if the talk has photos, otherwise the header teaser. {%- endcomment -%}
+{%- assign thumb = "" -%}
+{%- assign photo_count = 0 -%}
+{%- if post.photos and post.photos.size > 0 -%}
+  {%- assign thumb = post.photos[0].image -%}
+  {%- assign photo_count = post.photos.size -%}
+{%- elsif post.header.teaser -%}
+  {%- assign thumb = post.header.teaser -%}
+{%- endif -%}
+{%- if thumb != "" -%}
+  {%- unless thumb contains "://" -%}{%- assign thumb = thumb | prepend: "/images/" | prepend: base_path -%}{%- endunless -%}
+{%- endif -%}
 
 {% if post.id %}
   {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
@@ -12,31 +19,21 @@
   {% assign title = post.title %}
 {% endif %}
 
-<div class="{{ include.type | default: "list" }}__item">
+<div class="{{ include.type | default: "list" }}__item talk-item{% if thumb != "" %} talk-item--thumb{% endif %}">
   <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
-    {% if include.type == "grid" and teaser %}
-      <div class="archive__item-teaser">
-        <img src=
-          {% if teaser contains "://" %}
-            "{{ teaser }}"
-          {% else %}
-            "{{ teaser | prepend: "/images/" | prepend: base_path }}"
-          {% endif %}
-          alt="">
-      </div>
+    {% if thumb != "" %}
+      <a class="talk-item__thumb" href="{{ base_path }}{{ post.url }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ thumb }}" alt="" loading="lazy">
+        {% if photo_count > 0 %}<span class="talk-item__photos"><i class="fas fa-images"></i> {{ photo_count }}</span>{% endif %}
+      </a>
     {% endif %}
-    <h2 class="archive__item-title" itemprop="headline">
-      {% if post.link %}
-        <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
-      {% else %}
+    <div class="talk-item__body">
+      {% if post.type %}<span class="talk-type">{{ post.type }}</span>{% endif %}
+      <h2 class="archive__item-title" itemprop="headline">
         <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
-      {% endif %}
-    </h2>
-    {% if post.read_time %}
-      <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
-    {% endif %}
-    {% if post.date %}<p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {{ post.date | date: '%B %d, %Y' }}</p>{% endif %}
-    {% if post.venue %}<p class="archive__item-excerpt" itemprop="description">{{post.type}}, {{ post.venue }},  {{post.location}}</p>{% endif %}
-    {% if post.excerpt %}<div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</div>{% endif %}
+      </h2>
+      <p class="page__meta"><i class="fa fa-calendar" aria-hidden="true"></i> {{ post.date | date: '%B %d, %Y' }}{% if post.venue %} &middot; {{ post.venue }}{% endif %}</p>
+      {% if post.excerpt %}<div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</div>{% endif %}
+    </div>
   </article>
 </div>

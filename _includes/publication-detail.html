@@ -1,0 +1,27 @@
+{%- comment -%} Header block for a single publication page (_layouts/single.html). {%- endcomment -%}
+{%- assign p = page -%}
+{%- assign vid = "" -%}
+{%- if p.video contains "youtu.be/" -%}
+  {%- assign vid = p.video | split: "youtu.be/" | last | split: "?" | first -%}
+{%- elsif p.video contains "v=" -%}
+  {%- assign vid = p.video | split: "v=" | last | split: "&" | first -%}
+{%- endif -%}
+{%- assign pub_authors = p.citation | split: ' (' | first | strip_html -%}
+{%- capture me_strong -%}<strong>{{ site.author.name }}</strong>{%- endcapture -%}
+
+<div class="pub-detail">
+  {%- if pub_authors != "" -%}<p class="pub-detail__authors">{{ pub_authors | replace: site.author.name, me_strong }}</p>{%- endif -%}
+
+  {%- if vid != "" -%}
+    <a class="pub-detail__media pub-detail__media--video" href="{{ p.video }}" data-video-id="{{ vid }}" data-video-title="{{ p.title | strip_html | escape }}">
+      <img src="https://i.ytimg.com/vi/{{ vid }}/hqdefault.jpg" alt="Video: {{ p.title | strip_html | escape }}" loading="lazy">
+      <span class="pub-detail__play" aria-hidden="true"><i class="fas fa-play"></i></span>
+    </a>
+  {%- elsif p.header.teaser -%}
+    <div class="pub-detail__media"><img src="{% if p.header.teaser contains '://' %}{{ p.header.teaser }}{% else %}{{ base_path }}/images/{{ p.header.teaser }}{% endif %}" alt="{{ p.title | strip_html | escape }}" loading="lazy"></div>
+  {%- endif -%}
+
+  {%- if p.summary -%}<p class="pub-detail__summary">{{ p.summary }}</p>{%- endif -%}
+
+  {% include publication-actions.html pub=p %}
+</div>

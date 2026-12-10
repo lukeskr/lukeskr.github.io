@@ -45,16 +45,26 @@ layout: default
       {% endunless %}
 
       <section class="page__content" itemprop="text">
+        {% if page.collection == 'publications' %}
+          {% include publication-detail.html %}
+        {% endif %}
+
         {{ content }}
 
-        {% include /components/citations.html
-            citation=page.citation
-            paperurl=page.paperurl
-            slidesurl=page.slidesurl
-            bibtexurl=page.bibtexurl
-        %}         
+        {% if page.collection == 'publications' %}
+          {% if page.citation %}<p class="pub-detail__citation"><strong>Recommended citation:</strong> {{ page.citation }}</p>{% endif %}
+          {% if page.bibtex %}<pre class="pub-detail__bibtex"><code>{{ page.bibtex | strip | escape }}</code></pre>{% endif %}
+          {% if page.link %}<div><a href="{{ page.link }}" class="btn">Project page</a></div>{% endif %}
+        {% else %}
+          {% include /components/citations.html
+              citation=page.citation
+              paperurl=page.paperurl
+              slidesurl=page.slidesurl
+              bibtexurl=page.bibtexurl
+          %}
 
-        {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+          {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+        {% endif %}
       </section>
 
       <footer class="page__meta">

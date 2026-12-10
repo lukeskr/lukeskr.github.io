@@ -13,31 +13,42 @@
 {% endif %}
 
 {% if include.type == "publication" %}
-<div class="publication-card">
+{% assign pub_authors = post.citation | split: ' (' | first | strip_html %}
+{% assign pub_year = post.date | date: "%Y" %}
+{% case post.pubtype %}
+  {% when "journal" %}{% assign pub_type_label = "Journal" %}
+  {% when "conference" %}{% assign pub_type_label = "Conference paper" %}
+  {% when "poster" %}{% assign pub_type_label = "Poster" %}
+  {% when "workshop" %}{% assign pub_type_label = "Workshop paper" %}
+  {% else %}{% assign pub_type_label = "" %}
+{% endcase %}
+<div class="publication-card reveal"
+     data-category="{{ post.category }}"
+     data-type="{{ post.pubtype }}"
+     data-year="{{ pub_year }}"
+     data-search="{{ post.title | append: ' ' | append: post.venue | append: ' ' | append: pub_authors | append: ' ' | append: pub_year | strip_html | downcase | escape }}">
 {% else %}
 <div class="{{ include.type | default: "list" }}__item">
 {% endif %}
   <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
     {% if include.type == "publication" and teaser %}
       <div class="archive__item-teaser">
-        {% if post.link %}
-          <a href="{{ post.link }}" aria-label="Project page: {{ title }}">
-        {% endif %}
+          <a href="{{ base_path }}{{ post.url }}" aria-label="Details: {{ title | strip_html }}">
           <img src=
             {% if teaser contains "://" %}
               "{{ teaser }}"
             {% else %}
               "{{ teaser | prepend: "/images/" | prepend: base_path }}"
             {% endif %}
-            alt="{{ title }}">
-        {% if post.link %}
+            alt="{{ title | strip_html }}" loading="lazy">
           </a>
-        {% endif %}
       </div>
     {% endif %}
 
     <h2 class="archive__item-title" itemprop="headline">
-      {% if post.link %}
+      {% if include.type == "publication" %}
+        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
+      {% elsif post.link %}
         <a href="{{ post.link }}">{{ title }}</a>
       {% else %}
         <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
@@ -50,6 +61,11 @@
 
         {% if post.collection == 'teaching' %}
           <p> {{ post.type }}, <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
+        {% elsif post.collection == 'publications' and include.type == "publication" %}
+          {% if pub_type_label != "" %}<span class="pub-badge pub-badge--{{ post.pubtype }}">{{ pub_type_label }}</span>{% endif %}
+          {% capture me_strong %}<strong>{{ site.author.name }}</strong>{% endcapture %}
+          {% if pub_authors != "" %}<p class="pub-authors">{{ pub_authors | replace: site.author.name, me_strong }}</p>{% endif %}
+          <p><i>{{ post.venue }}</i>, {{ pub_year }}</p>
         {% elsif post.collection == 'publications' %}
           <p>Published in <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif post.date %}
@@ -71,6 +87,8 @@
           slidesurl=post.slidesurl
           bibtexurl=post.bibtexurl
       %}
+    {% elsif include.type == "publication" %}
+      {% include publication-actions.html pub=post %}
     {% else %}
       {% include /components/citations.html
           paperurl=post.paperurl

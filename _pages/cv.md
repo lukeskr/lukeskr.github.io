@@ -16,6 +16,7 @@ redirect_from:
       <a href="mailto:lucchas.ribeiroskreinig@gmail.com">Email</a>
       <a href="{{ site.author.linkedin | prepend: 'https://www.linkedin.com/in/' }}">LinkedIn</a>
       <a href="{{ site.author.googlescholar }}">Google Scholar</a>
+      <a href="{{ base_path }}/files/cv.pdf" download>Download PDF</a>
       <button type="button" onclick="window.print()">Print CV</button>
     </div>
   </div>

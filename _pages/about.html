@@ -1,0 +1,87 @@
+---
+permalink: /
+title: "Lucchas Ribeiro Skreinig"
+author_profile: true
+redirect_from:
+  - /about/
+  - /about.html
+---
+
+{% include base_path %}
+{%- assign n_pubs = site.publications | size -%}
+{%- assign first_author_pubs = site.publications | where: "category", "first_author" | sort: "date" | reverse -%}
+{%- assign n_first = first_author_pubs | size -%}
+{%- assign n_talks = site.talks | size -%}
+{%- assign n_teaching = site.teaching | size -%}
+
+<div class="home">
+
+<section class="home-hero reveal">
+  <p class="home-hero__kicker">Mixed reality researcher &amp; software engineer</p>
+  <p class="home-hero__line">
+    I design and build
+    <span class="rotator" data-words="augmented reality instructions|immersive authoring tools|real-time interactive systems|AI-assisted task guidance">mixed reality systems</span>
+  </p>
+  <p class="home-hero__now"><i class="fas fa-location-dot" aria-hidden="true"></i> Currently based in Adelaide, Australia, and completing my PhD at <a href="https://www.tugraz.at/">Graz University of Technology</a>.</p>
+  <div class="home-hero__actions">
+    <a class="home-hero__btn" href="{{ base_path }}/publications/"><i class="fas fa-book-open" aria-hidden="true"></i> Publications</a>
+    <a class="home-hero__btn" href="{{ base_path }}/files/cv.pdf"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> CV (PDF)</a>
+    <a class="home-hero__btn" href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> Contact</a>
+  </div>
+</section>
+
+<section class="home-bio reveal">
+  <p>I am a computer science researcher and software engineer specializing in mixed reality, interactive systems, computer vision and computer graphics. I have extensive experience designing and implementing research systems, translating research ideas into functional prototypes, and evaluating technical approaches through research demonstrations and user studies.</p>
+  <p>My work combines practical software engineering with applied research, with a focus on interactive instructional systems, real-time applications and the presentation and authoring of procedures. I have contributed as first author and co-author to peer-reviewed publications at leading venues in mixed and augmented reality, and collaborated with international, multidisciplinary research teams.</p>
+</section>
+
+<section class="home-stats reveal" aria-label="At a glance">
+  <a class="home-stat" href="{{ base_path }}/publications/"><span class="home-stat__num" data-count="{{ n_pubs }}">{{ n_pubs }}</span><span class="home-stat__label">Publications</span></a>
+  <a class="home-stat" href="{{ base_path }}/publications/"><span class="home-stat__num" data-count="{{ n_first }}">{{ n_first }}</span><span class="home-stat__label">First-author papers</span></a>
+  <a class="home-stat" href="{{ base_path }}/talks/"><span class="home-stat__num" data-count="{{ n_talks }}">{{ n_talks }}</span><span class="home-stat__label">Talks &amp; panels</span></a>
+  <a class="home-stat" href="{{ base_path }}/teaching/"><span class="home-stat__num" data-count="{{ n_teaching }}">{{ n_teaching }}</span><span class="home-stat__label">Teaching &amp; mentoring roles</span></a>
+</section>
+
+<section class="home-section">
+  <h2 class="home-section__title">Featured research</h2>
+  <div class="publication-grid publication-grid--home">
+    {%- for post in first_author_pubs limit: 3 -%}
+      {% include archive-single.html type="publication" %}
+    {%- endfor -%}
+  </div>
+  <p class="home-more"><a href="{{ base_path }}/publications/">All publications <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+</section>
+
+{%- if site.data.news -%}
+<section class="home-section">
+  <h2 class="home-section__title">News</h2>
+  <ol class="news-list">
+    {%- for item in site.data.news -%}
+      {%- capture news_href -%}{% if item.link %}{% if item.link contains "://" %}{{ item.link }}{% else %}{{ base_path }}{{ item.link }}{% endif %}{% endif %}{%- endcapture -%}
+      <li class="news-item reveal{% if forloop.index > 4 %} news-item--extra{% endif %}">
+        <span class="news-item__icon" aria-hidden="true"><i class="fas fa-{{ item.icon | default: 'circle' }}"></i></span>
+        <time class="news-item__date" datetime="{{ item.date | date_to_xmlschema }}">{% if item.date_label %}{{ item.date_label }}{% else %}{{ item.date | date: "%b %Y" }}{% endif %}</time>
+        <span class="news-item__text">{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if news_href != "" %} <a class="news-item__link" href="{{ news_href }}" aria-label="More about this item"><i class="fas fa-arrow-right" aria-hidden="true"></i></a>{% endif %}</span>
+      </li>
+    {%- endfor -%}
+  </ol>
+  {%- if site.data.news.size > 4 -%}
+  <button type="button" class="news-toggle" data-news-toggle hidden aria-expanded="false">Show all news</button>
+  {%- endif -%}
+</section>
+{%- endif -%}
+
+<section class="home-section reveal">
+  <h2 class="home-section__title">Research interests</h2>
+  <ul class="interest-tags">
+    <li><i class="fas fa-vr-cardboard" aria-hidden="true"></i> Mixed reality and augmented reality systems</li>
+    <li><i class="fas fa-list-check" aria-hidden="true"></i> Interactive instructional and procedural guidance</li>
+    <li><i class="fas fa-hand-pointer" aria-hidden="true"></i> Human-computer interaction and immersive interaction</li>
+    <li><i class="fas fa-eye" aria-hidden="true"></i> Computer vision and real-time perception</li>
+    <li><i class="fas fa-cube" aria-hidden="true"></i> Computer graphics and 3D interaction</li>
+    <li><i class="fas fa-code" aria-hidden="true"></i> Research software engineering and prototyping</li>
+    <li><i class="fas fa-robot" aria-hidden="true"></i> AI-assisted interactive systems</li>
+  </ul>
+</section>
+
+</div>

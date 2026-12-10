@@ -5,17 +5,19 @@ permalink: /talks/
 author_profile: true
 ---
 
-{% assign invited_talks = site.talks | where: "type", "Invited talk" | sort: "date" | reverse %}
-{% assign conference_talks = site.talks | where_exp: "post", "post.type != 'Invited talk'" | sort: "date" | reverse %}
+{% assign sorted_talks = site.talks | sort: "date" | reverse %}
+{% assign invited_talks = sorted_talks | where_exp: "post", "post.type contains 'Invited'" %}
 
-<h2>Invited talks</h2>
+{% if invited_talks.size > 0 %}
+<h2>Invited talks &amp; panels</h2>
 {% for post in invited_talks %}
   {% include archive-single-talk.html %}
-{% else %}
-  <p>Invited talks will appear here.</p>
 {% endfor %}
+{% endif %}
 
-<h2>Conference presentations</h2>
-{% for post in conference_talks %}
-  {% include archive-single-talk.html %}
+<h2>Conference presentations &amp; demos</h2>
+{% for post in sorted_talks %}
+  {% unless post.type contains 'Invited' %}
+    {% include archive-single-talk.html %}
+  {% endunless %}
 {% endfor %}

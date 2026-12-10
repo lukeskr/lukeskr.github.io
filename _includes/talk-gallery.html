@@ -1,0 +1,26 @@
+{%- comment -%}
+  Photo gallery for a talk. Pass the document as include.talk.
+  Front matter:
+    photos:
+      - image: talks/my-photo.jpg   # relative to /images/, or a full URL
+        caption: "Optional caption"
+        alt: "Optional alt text (defaults to the caption)"
+  Clicking a photo opens a lightbox (arrow keys / swipe to browse, Esc to close).
+{%- endcomment -%}
+{%- assign t = include.talk -%}
+{%- if t.photos and t.photos.size > 0 -%}
+<section class="talk-gallery" aria-label="Photos">
+  <h2 class="talk-gallery__title"><i class="fas fa-images" aria-hidden="true"></i> Photos</h2>
+  <div class="talk-gallery__grid">
+    {%- for photo in t.photos -%}
+      {%- if photo.image contains "://" -%}{%- assign src = photo.image -%}{%- else -%}{%- assign src = photo.image | prepend: "/images/" | relative_url -%}{%- endif -%}
+      <figure class="talk-gallery__item">
+        <a href="{{ src }}" data-lightbox="talk" data-caption="{{ photo.caption | escape }}">
+          <img src="{{ src }}" alt="{{ photo.alt | default: photo.caption | default: t.title | escape }}" loading="lazy">
+        </a>
+        {%- if photo.caption -%}<figcaption>{{ photo.caption }}</figcaption>{%- endif -%}
+      </figure>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}

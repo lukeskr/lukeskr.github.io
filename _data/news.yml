@@ -1,0 +1,44 @@
+# News items shown on the home page, newest first.
+# Fields: date (YYYY-MM-DD), date_label (optional text shown instead of "Mon YYYY"), text (Markdown allowed), icon (Font Awesome name, optional), link (optional)
+# Only the first few are shown by default; the rest appear behind "Show more".
+
+- date: 2026-11-23
+  icon: vr-cardboard
+  text: "Live demo of **AR Magnification Lenses for Small-Scale Instructions** at OzCHI 2026 in Adelaide."
+  link: /talks/magnification-lenses-demo-ozchi-2026
+
+- date: 2026-11-01
+  icon: chalkboard-user
+  text: "Part of the teaching team for a five-day **AR/VR professional development program** at Western Pacific University, Ialibu, Papua New Guinea."
+  link: /teaching/ar-vr-training-program
+
+- date: 2026-10-15
+  icon: microphone
+  text: "Presented **Magnification Lenses for Small-Scale AR Instructions** at ISMAR 2026 in Bari, Italy."
+  link: /talks/magnification-lenses-ismar-2026
+
+- date: 2026-10-13
+  icon: comments
+  text: "Invited panelist at **XRAG'26**, the 1st International Workshop on Agentic AI for Extended Reality at ISMAR 2026."
+  link: /talks/xrag-26-ismar-2026
+
+- date: 2026-10-14
+  icon: image
+  text: "Presented a poster on **AR Action Summaries for Situated Instructions** at ISMAR-Adjunct 2026."
+  link: /talks/ar-action-summaries-ismar-2026
+
+- date: 2026-01-01
+  date_label: "2026"
+  icon: book-open
+  text: "**Towards a Neuroadaptive AR Piano Tutor** published in *Virtual Reality* (Springer)."
+  link: https://link.springer.com/article/10.1007/s10055-026-01412-4
+
+- date: 2024-10-23
+  icon: microphone
+  text: "Presented **Immersive Authoring by Demonstration of Industrial Procedures** at ISMAR 2024 in Seattle, USA."
+  link: /talks/immersive-authoring-ismar-2024
+
+- date: 2023-10-17
+  icon: microphone
+  text: "Presented **guitARhero** (TVCG, ISMAR special issue) at ISMAR 2023 in Sydney, Australia."
+  link: /talks/guitarhero-ismar-2023
