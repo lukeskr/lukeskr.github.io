@@ -4,7 +4,7 @@ collection: talks
 type: "Conference poster presentation"
 permalink: /talks/ar-action-summaries-ismar-2026
 venue: "IEEE International Symposium on Mixed and Augmented Reality Abstracts and Workshops (ISMAR-Adjunct), Bari, Italy"
-date: 2026-10-14
+date: 2026-10-15
 location: "ISMAR-Adjunct 2026"
 link: "https://immersive-technology-lab.github.io/projects/actionsummaries/index.html"
 header:

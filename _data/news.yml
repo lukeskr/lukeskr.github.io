@@ -12,20 +12,20 @@
   text: "Part of the teaching team for a five-day **AR/VR professional development program** at Western Pacific University, Ialibu, Papua New Guinea."
   link: /teaching/ar-vr-training-program
 
-- date: 2026-10-15
+- date: 2026-10-16
   icon: microphone
   text: "Presented **Magnification Lenses for Small-Scale AR Instructions** at ISMAR 2026 in Bari, Italy."
   link: /talks/magnification-lenses-ismar-2026
+
+- date: 2026-10-15
+  icon: image
+  text: "Presented a poster on **AR Action Summaries for Situated Instructions** at ISMAR-Adjunct 2026."
+  link: /talks/ar-action-summaries-ismar-2026
 
 - date: 2026-10-13
   icon: comments
   text: "Invited panelist at **XRAG'26**, the 1st International Workshop on Agentic AI for Extended Reality at ISMAR 2026."
   link: /talks/xrag-26-ismar-2026
-
-- date: 2026-10-14
-  icon: image
-  text: "Presented a poster on **AR Action Summaries for Situated Instructions** at ISMAR-Adjunct 2026."
-  link: /talks/ar-action-summaries-ismar-2026
 
 - date: 2026-01-01
   date_label: "2026"

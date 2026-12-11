@@ -1,9 +1,142 @@
-# Academic Pages
-**Academic Pages is a GitHub Pages template for personal and professional portfolio-oriented websites.**
+# lukeskr.github.io
 
-![Academic Pages template example](images/themes/homepage-light.png "Academic Pages template example")
+Personal academic website, built on the [Academic Pages](https://academicpages.github.io/) Jekyll template. Pushing to `master` rebuilds and deploys the site via GitHub Actions ([.github/workflows/jekyll.yml](.github/workflows/jekyll.yml)). Check the **Actions** tab after each push: if the build fails, the live site stays on the previous version.
 
-# Getting Started
+# Adding new content
+
+Each content type is a folder of Markdown files. Every file starts with a YAML front-matter block between `---` lines. The easiest way to add something is to copy an existing file of the same type and edit it.
+
+General rules:
+
+- **Dates** use the format `YYYY-MM-DD`. Lists are sorted by date (newest first), so the date decides where an item appears.
+- **File names** follow `YYYY-short-name.md` (publications use `YYYY-MM-DD-short-name.md`). The name is only used for organisation; the URL comes from `permalink`.
+- **`permalink`** must be unique and must not change after publishing, because news items and other pages link to it.
+- **Quote values** that contain a colon (`:`), `#`, or start with a special character, e.g. `title: "XRAG'26: Agentic AI"`.
+- **Local images** go under `images/` and are referenced *without* the `images/` prefix (e.g. `talks/photo.jpg` → `images/talks/photo.jpg`). Full `https://` URLs work too.
+- **Files** (PDFs, slides) go in `files/` and are served at `https://lukeskr.github.io/files/<name>`.
+- When something new happens, also consider adding a **News** item (see below). News is *not* generated automatically.
+
+## Talks: `_talks/`
+
+Shown on `/talks/`. Talks whose `type` contains the word `Invited` are listed under "Invited talks & panels"; all others go under "Conference presentations & demos".
+
+```yaml
+---
+title: "Title of the Talk"
+collection: talks
+type: "Conference presentation"      # e.g. Conference presentation, Conference poster presentation, Live demo, Invited Talk, Invited Panelist
+permalink: /talks/short-name-venue-2026
+venue: "Full Conference Name, City, Country"
+date: 2026-10-16                     # the day of the talk
+location: "City, Country"            # used for the talk map
+link: "https://project-page.example" # optional
+header:
+  teaser: "https://.../image.jpg"    # optional thumbnail (used if there are no photos)
+photos:                              # optional gallery; the first photo becomes the thumbnail
+  - image: talks/my-photo1.jpg       # file at images/talks/my-photo1.jpg
+    caption: "Optional caption"
+  - image: talks/my-photo2.jpg
+excerpt: "One-sentence summary shown in the talks list."
+---
+
+Free text for the talk's own page (Markdown). Link to a publication with
+[the paper]({{ '/publication/permalink-of-paper' | relative_url }}).
+```
+
+## Publications: `_publications/`
+
+Shown on `/publications/` (grouped by `category`) and in the "Selected Publications" list on the CV.
+
+```yaml
+---
+title: "Paper Title"
+collection: publications
+category: first_author                # first_author or co_author (headings are set in _config.yml → publication_category)
+pubtype: conference                   # journal, conference, poster, or workshop (filter buttons and badge)
+permalink: /publication/short-paper-name
+link: 'https://project-page.example'  # used by the CV list
+header:
+  teaser: 'https://.../teaser.jpg'
+date: 2026-11-09                      # publication date; sets the year and order
+venue: 'Journal or Conference Name'
+paperurl: 'https://.../paper.pdf'     # optional "Paper" button
+video: 'https://youtu.be/VIDEO_ID'    # optional, YouTube opens in a pop-up
+talkvideo: 'https://...'              # optional "Talk" button
+slidesurl: 'https://...'              # optional "Slides" button
+codeurl: 'https://github.com/...'     # optional "Code" button
+doi: '10.1109/XXXX.2026.00049'        # optional, without https://doi.org/
+summary: "Two-sentence plain-language summary for the paper's page."
+citation: 'Author One, Author Two. (2026). &quot;Paper Title.&quot; <i>Venue</i>, pp. 1-10.'
+bibtex: |
+  @inproceedings{Key2026,
+    author    = {Last, First and Last, First},
+    title     = {Paper Title},
+    booktitle = {Venue},
+    year      = {2026}
+  }
+---
+```
+
+The author list on the card is the part of `citation` before ` (`; your name is automatically made bold, as long as it is written exactly as `author: name` in `_config.yml` ("Lucchas Ribeiro Skreinig").
+
+## Teaching: `_teaching/`
+
+Shown on `/teaching/`, newest first.
+
+```yaml
+---
+title: "Role or Course Title"
+collection: teaching
+type: "Teaching assistant"            # shown before the venue, e.g. "Teaching assistant, Graz University of Technology, 2023"
+permalink: /teaching/short-name
+venue: "University or Organisation"
+date: 2026-11-01
+location: "City, Country"
+excerpt: "One-sentence summary shown in the list."
+---
+
+Longer description for the item's own page.
+```
+
+**The CV's "Teaching & Leadership" section is written by hand** in [_pages/cv.md](_pages/cv.md). Add a matching `<article class="cv-item">` block there.
+
+## News (home page): `_data/news.yml`
+
+News is shown on the home page **in the order of the file**, not sorted by date, so add new items at the **top**. The first four are visible; the rest appear behind "Show all news".
+
+```yaml
+- date: 2026-10-16
+  icon: microphone                    # Font Awesome icon name without "fa-" (e.g. microphone, image, comments, book-open, chalkboard-user, vr-cardboard)
+  text: "Presented **Paper Title** at Conference 2026 in City."
+  link: /talks/short-name-venue-2026  # a permalink on this site or a full URL
+  # date_label: "2026"                # optional: replaces the "Mon YYYY" label
+```
+
+Keep the news date the same as the date in the talk, teaching or publication file it links to.
+
+## CV: `_pages/cv.md` and `files/cv.pdf`
+
+Most of the CV page is hand-written HTML in [_pages/cv.md](_pages/cv.md). Only "Selected Publications" is generated from `_publications/`. Update the experience, teaching and service sections by hand, and replace `files/cv.pdf` when the PDF changes.
+
+## Talk map
+
+The map data in `talkmap/` is regenerated by the `scrape_talks` GitHub Action from the `location` fields in `_talks/`. The map is currently not linked from the talks page (`talkmap_link: false` in `_config.yml`).
+
+## Checklist for a new item
+
+1. Copy an existing file of the same type, rename it, and edit the front matter.
+2. Put any images in `images/` (for talk photos, `images/talks/`) and files in `files/`.
+3. Add a news item at the top of `_data/news.yml` if it should appear on the home page.
+4. For teaching or service, also update `_pages/cv.md`.
+5. Commit and push, then check that the build on the **Actions** tab succeeds.
+
+---
+
+# Template documentation
+
+The sections below come from the original Academic Pages template.
+
+## Getting Started
 
 1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
 1. Click the "Use this template" button in the top right.
