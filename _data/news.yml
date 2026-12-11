@@ -38,6 +38,11 @@
   text: "Presented **Immersive Authoring by Demonstration of Industrial Procedures** at ISMAR 2024 in Seattle, USA."
   link: /talks/immersive-authoring-ismar-2024
 
+- date: 2024-01-26
+  icon: music
+  text: "Live demo of an **AR Piano Tutor** with a display-based magic mirror at the Ball der Technik 2024 in Graz."
+  link: /talks/ar-piano-tutor-ball-der-technik-2024
+
 - date: 2023-10-17
   icon: microphone
   text: "Presented **guitARhero** (TVCG, ISMAR special issue) at ISMAR 2023 in Sydney, Australia."
