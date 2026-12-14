@@ -11,7 +11,10 @@
   animation: intro 0.3s both;
   animation-delay: 0.35s;
 
-  @include breakpoint($x-large) {
+  // Widen together with the fixed sidebar (whose % width is relative to the
+  // viewport); otherwise between 1024px and 1280px the container stays at
+  // 925px and the sidebar overlaps the content.
+  @include breakpoint($sidebar-screen-min-width) {
     max-width: $x-large;
   }
 }
@@ -175,7 +178,7 @@
       padding-left: 1em;
       padding-right: 1em;
 
-      @include breakpoint($x-large) {
+      @include breakpoint($sidebar-screen-min-width) {
         max-width: $x-large;
       }
     }

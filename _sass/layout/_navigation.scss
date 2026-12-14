@@ -24,7 +24,7 @@
     padding-right: 1em;
   }
 
-  @include breakpoint($x-large) {
+  @include breakpoint($sidebar-screen-min-width) {
     max-width: $x-large;
   }
 
