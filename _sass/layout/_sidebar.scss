@@ -27,7 +27,7 @@
   }
 
   @include breakpoint($large) {
-    @include span(2 of 12);
+    @include span(2.5 of 12);
     opacity: 1;
     -webkit-transition: opacity 0.2s ease-in-out;
             transition: opacity 0.2s ease-in-out;
@@ -307,6 +307,15 @@
 
   li {
     white-space: nowrap;
+  }
+
+  // Location/employer lines can be long; wrap them (with a hanging indent
+  // past the icon) instead of forcing the sidebar to scroll horizontally.
+  li.author__desktop {
+    white-space: normal;
+    padding-left: 1.6em;
+    text-indent: -1.6em;
+    margin-bottom: 5px;
   }
 
   a {
