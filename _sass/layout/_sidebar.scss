@@ -316,6 +316,12 @@
     padding-left: 1.6em;
     text-indent: -1.6em;
     margin-bottom: 5px;
+
+    // Icons are inline-blocks and would inherit the negative indent,
+    // shifting the glyph out of view.
+    i {
+      text-indent: 0;
+    }
   }
 
   a {
