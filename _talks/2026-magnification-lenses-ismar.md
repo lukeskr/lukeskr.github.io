@@ -5,6 +5,8 @@ type: "Conference presentation"
 permalink: /talks/magnification-lenses-ismar-2026
 venue: "IEEE International Symposium on Mixed and Augmented Reality (ISMAR), Bari, Italy"
 date: 2026-10-16
+  - image: talks/ismar2026_1.jpg
+    caption: "Paper presentation for ISMAR 2026."
 location: "ISMAR 2026"
 link: "https://immersive-technology-lab.github.io/projects/smallparts/index.html"
 header:
