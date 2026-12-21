@@ -11,7 +11,7 @@ photos:
 location: "ISMAR-Adjunct 2026"
 link: "https://immersive-technology-lab.github.io/projects/actionsummaries/index.html"
 header:
-  teaser: "https://immersive-technology-lab.github.io/assets/images/selected/ribeiroskreinig_ismara26.jpg"
+  teaser: "publications/ribeiroskreinig_ismara26.jpg"
 excerpt: "Poster presentation of publication on action summaries for situated instructions in repetitive tasks."
 ---
 

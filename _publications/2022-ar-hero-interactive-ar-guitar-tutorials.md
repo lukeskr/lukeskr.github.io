@@ -6,7 +6,7 @@ pubtype: workshop
 permalink: /publication/ar-hero-interactive-ar-guitar-tutorials
 link: 'https://immersive-technology-lab.github.io/projects/arheroworkshop/index.html'
 header:
-  teaser: 'https://immersive-technology-lab.github.io/assets/images/selected/ribeiroskreinig_vrw22.jpg'
+  teaser: 'publications/ribeiroskreinig_vrw22.jpg'
 date: 2022-04-20
 venue: 'IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)'
 paperurl: 'https://immersive-technology-lab.github.io/projects/arheroworkshop/assets/vrw22_skreinig_paper.pdf'

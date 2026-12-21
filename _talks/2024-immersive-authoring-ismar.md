@@ -8,7 +8,7 @@ date: 2024-10-23
 location: "ISMAR 2024"
 link: "https://immersive-technology-lab.github.io/projects/industrialauthoring/index.html"
 header:
-  teaser: "https://immersive-technology-lab.github.io/assets/images/selected/ribeiroskreinig_ismar24.jpg"
+  teaser: "publications/ribeiroskreinig_ismar24.jpg"
 excerpt: "Presentation of publication on authoring industrial procedures through immersive demonstration."
 ---
 

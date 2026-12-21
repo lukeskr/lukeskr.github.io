@@ -6,7 +6,7 @@ pubtype: conference
 permalink: /publication/error-management-ar-assembly-instructions
 link: 'https://immersive-technology-lab.github.io/projects/errormanagement/index.html'
 header:
-  teaser: 'https://immersive-technology-lab.github.io/assets/images/selected/stanescu_ismar24.PNG'
+  teaser: 'publications/stanescu_ismar24.png'
 date: 2024-11-28
 venue: 'IEEE International Symposium on Mixed and Augmented Reality (ISMAR)'
 paperurl: 'https://immersive-technology-lab.github.io/projects/errormanagement/assets/ismar24_stanescu.pdf'

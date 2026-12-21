@@ -11,7 +11,7 @@ photos:
     caption: "Journal paper presentation at UNSW Sydney, for ISMAR 2023."
 link: "https://immersive-technology-lab.github.io/projects/guitarhero/index.html"
 header:
-  teaser: "https://immersive-technology-lab.github.io/assets/images/selected/ribeiroskreinig_tvcg23.jpg"
+  teaser: "publications/ribeiroskreinig_tvcg23.jpg"
 excerpt: "Presentation of publication on interactive augmented reality guitar tutorials."
 ---
 

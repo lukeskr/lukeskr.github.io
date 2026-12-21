@@ -14,7 +14,7 @@ photos:
   - image: talks/ozchi3.jpg
 link: "https://www.ozchi.org/2026/demos-floorplan"
 header:
-  teaser: "https://immersive-technology-lab.github.io/assets/images/selected/ribeiroskreinig_ismar26.jpg"
+  teaser: "publications/ribeiroskreinig_ismar26.jpg"
 excerpt: "Live demonstration of AR magnification lenses for small-scale assembly instructions (Demo 8)."
 ---
 
