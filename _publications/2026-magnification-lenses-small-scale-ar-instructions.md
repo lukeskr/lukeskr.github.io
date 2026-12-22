@@ -13,7 +13,7 @@ venue: 'IEEE International Symposium on Mixed and Augmented Reality (ISMAR)'
 paperurl: 'https://immersive-technology-lab.github.io/projects/smallparts/assets/ribeiroskreinig_ismar26_paper.pdf'
 doi: '10.1109/ISMAR70079.2026.00049'
 video: 'https://youtu.be/mgENXngqFyA'
-summary: "A study of AR magnification visualizations for instructions involving very small parts, covering user behaviour, visual attention and perception. Live magnification improved task guidance."
+summary: "A study of AR magnification visualizations for instructions involving very small parts, covering user behavior, visual attention and perception. Live magnification improved task guidance."
 citation: 'Lucchas Ribeiro Skreinig, Denis Kalkofen, David Ritter, Peter Mohr, Markus Tatzgern, Dieter Schmalstieg, and Ana Stanescu. (2026). &quot;Magnification Lenses for Small-Scale Augmented Reality Instructions.&quot; <i>IEEE International Symposium on Mixed and Augmented Reality (ISMAR)</i>, pp. 359-369.'
 bibtex: |
   @inproceedings{Skreinig2026Magnification,

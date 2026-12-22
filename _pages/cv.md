@@ -119,43 +119,20 @@ redirect_from:
   <section class="cv-section">
     <h2>Teaching &amp; Leadership</h2>
     <div class="cv-timeline cv-timeline--compact">
+      {%- comment -%} Generated from _teaching/. Optional front matter: cv_date, cv_title, cv_org, cv_summary, cv_exclude. {%- endcomment -%}
+      {% assign cv_teaching = site.teaching | sort: "date" | reverse %}
+      {% for post in cv_teaching %}
+        {% unless post.cv_exclude %}
       <article class="cv-item">
-        <div class="cv-date">2026</div>
+        <div class="cv-date">{% if post.cv_date %}{{ post.cv_date }}{% else %}{{ post.date | date: "%Y" }}{% endif %}</div>
         <div class="cv-details">
-          <h3>AR/VR Training Program</h3>
-          <p class="cv-org">Teaching Team · Western Pacific University, Ialibu, Papua New Guinea</p>
-          <p>Five-day professional development program for academic staff, supported by an AAPNG-funded Stream 2 Capacity Development initiative.</p>
+          <h3><a href="{{ base_path }}{{ post.url }}">{{ post.cv_title | default: post.title }}</a></h3>
+          {% assign cv_org = post.cv_org | default: post.venue %}{% if cv_org %}<p class="cv-org">{{ cv_org }}</p>{% endif %}
+          {% assign cv_summary = post.cv_summary | default: post.excerpt %}{% if cv_summary %}<p>{{ cv_summary | strip_html | strip }}</p>{% endif %}
         </div>
       </article>
-      <article class="cv-item">
-        <div class="cv-date">2026</div>
-        <div class="cv-details">
-          <h3>Graduate Student Advisor</h3>
-          <p>Immersive tutorial authoring for a standalone head-mounted display.</p>
-        </div>
-      </article>
-      <article class="cv-item">
-        <div class="cv-date">2024</div>
-        <div class="cv-details">
-          <h3>Undergraduate Student Advisor</h3>
-          <p>Procedural AR piano instruction for Magic Leap 2 and a desktop teacher interface.</p>
-        </div>
-      </article>
-      <article class="cv-item">
-        <div class="cv-date">2023 - 2024</div>
-        <div class="cv-details">
-          <h3>Teaching Assistant · Augmented Reality</h3>
-          <p class="cv-org">Graz University of Technology</p>
-          <p>Lecture content, lectures, examinations, grading and practical exercises.</p>
-        </div>
-      </article>
-      <article class="cv-item">
-        <div class="cv-date">2018</div>
-        <div class="cv-details">
-          <h3>Student Teaching Assistant · Computer Graphics</h3>
-          <p class="cv-org">Graz University of Technology</p>
-        </div>
-      </article>
+        {% endunless %}
+      {% endfor %}
     </div>
   </section>
 

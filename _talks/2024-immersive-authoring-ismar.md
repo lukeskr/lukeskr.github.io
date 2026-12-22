@@ -11,7 +11,9 @@ location: "ISMAR 2024"
 link: "https://immersive-technology-lab.github.io/projects/industrialauthoring/index.html"
 header:
   teaser: "publications/ribeiroskreinig_ismar24.jpg"
-excerpt: "Presentation of publication on authoring industrial procedures through immersive demonstration."
+excerpt: "Presentation of our VR authoring tool, which records an expert's demonstration of a procedure and splits it into instruction steps."
 ---
 
-Presented at ISMAR 2024.
+I presented our ISMAR paper on authoring instructions for industrial procedures. Experts demonstrate a procedure in VR while the headset records their hands, tools, gaze, speech and the moving machine parts, and the recording is segmented into steps automatically.
+
+Paper: [Immersive Authoring by Demonstration of Industrial Procedures]({{ '/publication/immersive-authoring-demonstration-industrial-procedures' | relative_url }}).

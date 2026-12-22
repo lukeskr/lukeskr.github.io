@@ -8,8 +8,7 @@ date: 2026-07-01
 news_exclude: true
 location: "Graz, Austria"
 excerpt: "Advised a graduate student developing an immersive tutorial authoring system for a standalone head-mounted display."
+cv_summary: "Immersive tutorial authoring for a standalone head-mounted display."
 ---
 
-Advised a graduate student on their master's project and thesis.
-
-The research developed an immersive tutorial authoring system for a standalone head-mounted display. The resulting system supports recording, editing and sequencing reusable avatar motion clips for tutorial playback in VR and AR.
+I advised a graduate student on their master's project and thesis. The project developed an immersive authoring system for tutorials on a standalone head-mounted display, which records, edits and sequences reusable avatar motion clips for playback in VR and AR.

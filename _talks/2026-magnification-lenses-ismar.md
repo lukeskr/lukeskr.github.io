@@ -9,12 +9,14 @@ news_icon: magnifying-glass-plus
 news: "Presented **Magnification Lenses for Small-Scale AR Instructions** at ISMAR 2026 in Bari, Italy."
 photos:
   - image: talks/ismar2026_1.jpg
-    caption: "Paper presentation for ISMAR 2026."
+    caption: "Presenting the paper in Bari."
 location: "ISMAR 2026"
 link: "https://immersive-technology-lab.github.io/projects/smallparts/index.html"
 header:
   teaser: "publications/ribeiroskreinig_ismar26.jpg"
-excerpt: "Presentation of publication on magnification lenses for small-scale augmented reality instructions."
+excerpt: "Presentation of our study of AR magnification visualizations for instructions that involve very small parts."
 ---
 
-Presented at ISMAR 2026. The work introduces magnification lenses designed to support small-scale augmented reality assembly instructions.
+I presented our ISMAR paper on AR instructions for very small parts. We compared magnification visualizations in a user study covering user behavior, visual attention and perception, and found that live magnification improved task guidance.
+
+Paper: [Magnification Lenses for Small-Scale Augmented Reality Instructions]({{ '/publication/magnification-lenses-small-scale-ar-instructions' | relative_url }}).

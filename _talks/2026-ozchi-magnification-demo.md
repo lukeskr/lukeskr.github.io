@@ -10,16 +10,16 @@ news: "Live demo of **AR Magnification Lenses for Small-Scale Instructions** at 
 location: "OzCHI 2026"
 photos:
   - image: talks/ozchi1.jpg
-    caption: "Visitors trying the magnification lenses, while a live headset view was visible for onlookers."
+    caption: "Visitors trying the magnification lenses, with the live headset view shown for onlookers."
   - image: talks/ozchi2.jpg
-    caption: "Ana Stanescu and I demonstrating our live demo"
+    caption: "Ana Stanescu and I running the demo."
   - image: talks/ozchi3.jpg
 link: "https://www.ozchi.org/2026/demos-floorplan"
 header:
   teaser: "publications/ribeiroskreinig_ismar26.jpg"
-excerpt: "Live demonstration of AR magnification lenses for small-scale assembly instructions (Demo 8)."
+excerpt: "Visitors disassembled a projector mainboard with AR lenses that magnified its small screws."
 ---
 
-Live demo at the OzCHI 2026 demonstrations session (Demo 8) on 23 November 2026 at Adelaide University's City East Campus, cohosted by [Ana Stanescu](https://scholar.google.com/citations?user=iD4Pco8AAAAJ). 
+We showed the demo (Demo 8) in the OzCHI 2026 demonstrations session at Adelaide University's City East Campus, which I ran together with [Ana Stanescu](https://scholar.google.com/citations?user=iD4Pco8AAAAJ).
 
-Visitors were tasked with disassembling a projector mainboard, where small screws were augmented and magnified using AR magnification lenses, based on our [ISMAR 2026 paper]({{ '/publication/magnification-lenses-small-scale-ar-instructions' | relative_url }}).
+Visitors disassembled a projector mainboard while AR magnification lenses enlarged its small screws. The demo is based on our [ISMAR 2026 paper]({{ '/publication/magnification-lenses-small-scale-ar-instructions' | relative_url }}).

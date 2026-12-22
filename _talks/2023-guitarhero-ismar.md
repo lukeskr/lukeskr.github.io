@@ -10,11 +10,13 @@ news: "Presented **guitARhero** (TVCG, ISMAR special issue) at ISMAR 2023 in Syd
 location: "ISMAR 2023"
 photos:
   - image: talks/ismar2023_1.jpg
-    caption: "Journal paper presentation at UNSW Sydney, for ISMAR 2023."
+    caption: "Presenting the paper at UNSW Sydney during ISMAR 2023."
 link: "https://immersive-technology-lab.github.io/projects/guitarhero/index.html"
 header:
   teaser: "publications/ribeiroskreinig_tvcg23.jpg"
-excerpt: "Presentation of publication on interactive augmented reality guitar tutorials."
+excerpt: "Presentation of our TVCG paper on an AR guitar tutor that highlights frets and overlays a 3D hand for beginners."
 ---
 
-Presentation of publication on interactive augmented reality guitar tutorials at ISMAR 2023 in Sydney, Australia.
+I presented our paper from the TVCG special issue for ISMAR 2023. guitARhero teaches beginners by highlighting frets and overlaying a 3D hand on the guitar, shown on a magic-mirror display or a video see-through headset.
+
+Paper: [guitARhero: Interactive Augmented Reality Guitar Tutorials]({{ '/publication/guitarhero-interactive-ar-guitar-tutorials' | relative_url }}).

@@ -1,5 +1,5 @@
 ---
-title: "Teaching Assistant - Augmented Reality"
+title: "Teaching Assistant for Augmented Reality"
 collection: teaching
 type: "University teaching"
 permalink: /teaching/teaching-assistant-augmented-reality
@@ -7,9 +7,9 @@ venue: "Graz University of Technology"
 date: 2024-02-01
 news_exclude: true
 location: "Graz, Austria"
-excerpt: "Supported lecture content, lectures, practical exercises and examinations for an augmented reality course."
+excerpt: "Lectures, examinations and practical exercises for an augmented reality course."
+cv_date: "2023 - 2024"
+cv_summary: "Lecture content, lectures, examinations, grading and practical exercises."
 ---
 
-Assisted with selecting and structuring lesson content, holding lectures, supervising oral and written examinations, and grading examinations.
-
-Also developed and graded the practical exercise content used by students.
+I helped select and structure the lesson content, held lectures, and supervised and graded the oral and written examinations. I also developed the practical exercises and graded the students' solutions.
