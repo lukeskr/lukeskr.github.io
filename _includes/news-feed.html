@@ -1,0 +1,80 @@
+{%- comment -%}
+  Home-page news feed, built automatically from every entry in the
+  publications, talks and teaching collections, plus any extra items in
+  _data/news.yml. Items are sorted newest first by date.
+
+  Optional front-matter fields on any collection entry:
+    news:         Markdown text for the feed (otherwise generated from title/venue)
+    news_icon:    Font Awesome icon name (otherwise chosen from the collection/type)
+    news_date_label: text shown instead of "Mon YYYY"
+    news_exclude: true to leave the entry out of the feed
+  Entries dated 1 January show only the year (a date with unknown month).
+{%- endcomment -%}
+{% include base_path %}
+{%- capture news_keys -%}
+{%- for d in site.publications -%}{%- unless d.news_exclude -%}{{ d.date | date: "%Y%m%d" }}|p|{{ forloop.index0 }};{%- endunless -%}{%- endfor -%}
+{%- for d in site.talks -%}{%- unless d.news_exclude -%}{{ d.date | date: "%Y%m%d" }}|t|{{ forloop.index0 }};{%- endunless -%}{%- endfor -%}
+{%- for d in site.teaching -%}{%- unless d.news_exclude -%}{{ d.date | date: "%Y%m%d" }}|e|{{ forloop.index0 }};{%- endunless -%}{%- endfor -%}
+{%- for d in site.data.news -%}{{ d.date | date: "%Y%m%d" }}|x|{{ forloop.index0 }};{%- endfor -%}
+{%- endcapture -%}
+{%- assign news_keys = news_keys | split: ";" | sort | reverse -%}
+{%- assign news_limit = include.limit | default: 4 -%}
+
+{%- if news_keys.size > 0 -%}
+<section class="home-section">
+  <h2 class="home-section__title">News</h2>
+  <ol class="news-list">
+    {%- for key in news_keys -%}
+      {%- assign parts = key | split: "|" -%}
+      {%- assign idx = parts[2] | plus: 0 -%}
+      {%- assign kind = parts[1] -%}
+      {%- assign type_lc = "" -%}
+      {%- case kind -%}
+        {%- when "p" -%}
+          {%- assign item = site.publications[idx] -%}
+          {%- assign short_title = item.title | split: ":" | first -%}
+          {%- capture auto_text -%}**{{ short_title }}** published in *{{ item.venue }}*.{%- endcapture -%}
+          {%- assign auto_icon = "book-open" -%}
+          {%- assign href = base_path | append: item.url -%}
+        {%- when "t" -%}
+          {%- assign item = site.talks[idx] -%}
+          {%- assign type_lc = item.type | downcase -%}
+          {%- capture auto_text -%}{{ item.type | default: "Talk" }}: **{{ item.title }}**{% if item.venue %}, {{ item.venue }}{% endif %}.{%- endcapture -%}
+          {%- if type_lc contains "podcast" -%}{%- assign auto_icon = "podcast" -%}
+          {%- elsif type_lc contains "panel" -%}{%- assign auto_icon = "comments" -%}
+          {%- elsif type_lc contains "poster" -%}{%- assign auto_icon = "image" -%}
+          {%- elsif type_lc contains "demo" -%}{%- assign auto_icon = "vr-cardboard" -%}
+          {%- else -%}{%- assign auto_icon = "microphone" -%}{%- endif -%}
+          {%- assign href = base_path | append: item.url -%}
+        {%- when "e" -%}
+          {%- assign item = site.teaching[idx] -%}
+          {%- assign type_lc = item.type | downcase -%}
+          {%- capture auto_text -%}Started as **{{ item.title }}**{% if item.venue %} at {{ item.venue }}{% endif %}.{%- endcapture -%}
+          {%- if type_lc contains "supervision" -%}{%- assign auto_icon = "user-graduate" -%}{%- else -%}{%- assign auto_icon = "chalkboard-user" -%}{%- endif -%}
+          {%- assign href = base_path | append: item.url -%}
+        {%- else -%}
+          {%- assign item = site.data.news[idx] -%}
+          {%- assign auto_text = item.text -%}
+          {%- assign auto_icon = item.icon | default: "circle" -%}
+          {%- assign href = "" -%}
+          {%- if item.link -%}{%- if item.link contains "://" -%}{%- assign href = item.link -%}{%- else -%}{%- assign href = base_path | append: item.link -%}{%- endif -%}{%- endif -%}
+      {%- endcase -%}
+      {%- assign text = item.news | default: auto_text -%}
+      {%- assign icon = item.news_icon | default: auto_icon -%}
+      {%- assign label = item.news_date_label | default: item.date_label -%}
+      {%- assign month_day = item.date | date: "%m%d" -%}
+      {%- if label == nil or label == "" -%}
+        {%- if month_day == "0101" -%}{%- assign label = item.date | date: "%Y" -%}{%- else -%}{%- assign label = item.date | date: "%b %Y" -%}{%- endif -%}
+      {%- endif -%}
+      <li class="news-item reveal{% if forloop.index > news_limit %} news-item--extra{% endif %}">
+        <span class="news-item__icon" aria-hidden="true"><i class="fas fa-{{ icon }}"></i></span>
+        <time class="news-item__date" datetime="{{ item.date | date_to_xmlschema }}">{{ label }}</time>
+        <span class="news-item__text">{{ text | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if href != "" %} <a class="news-item__link" href="{{ href }}" aria-label="More about this item"><i class="fas fa-arrow-right" aria-hidden="true"></i></a>{% endif %}</span>
+      </li>
+    {%- endfor -%}
+  </ol>
+  {%- if news_keys.size > news_limit -%}
+  <button type="button" class="news-toggle" data-news-toggle hidden aria-expanded="false">Show all news</button>
+  {%- endif -%}
+</section>
+{%- endif -%}

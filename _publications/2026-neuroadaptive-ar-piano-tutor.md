@@ -7,7 +7,9 @@ permalink: /publication/neuroadaptive-ar-piano-tutor
 link: 'https://immersive-technology-lab.github.io/projects/neuropiano/index.html'
 header:
   teaser: 'publications/wriessnegger_vr26.jpg'
-date: 2026-01-01
+date: 2026-06-21
+news_icon: brain
+news: "**Towards a Neuroadaptive AR Piano Tutor** published in *Virtual Reality* (Springer)."
 venue: 'Virtual Reality'
 paperurl: 'https://link.springer.com/article/10.1007/s10055-026-01412-4'
 doi: '10.1007/s10055-026-01412-4'

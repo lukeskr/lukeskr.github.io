@@ -5,6 +5,7 @@ type: "University teaching"
 permalink: /teaching/teaching-assistant-augmented-reality
 venue: "Graz University of Technology"
 date: 2024-02-01
+news_icon: vr-cardboard
 location: "Graz, Austria"
 excerpt: "Supported lecture content, lectures, practical exercises and examinations for an augmented reality course."
 ---

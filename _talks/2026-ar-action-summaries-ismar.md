@@ -5,6 +5,8 @@ type: "Conference poster presentation"
 permalink: /talks/ar-action-summaries-ismar-2026
 venue: "IEEE International Symposium on Mixed and Augmented Reality Abstracts and Workshops (ISMAR-Adjunct), Bari, Italy"
 date: 2026-10-15
+news_icon: list-check
+news: "Presented a poster on **AR Action Summaries for Situated Instructions** at ISMAR-Adjunct 2026."
 photos:
   - image: talks/ismara2026_1.jpg
     caption: "Presentation of the poster at ISMAR 2026."

@@ -8,6 +8,7 @@ link: 'https://immersive-technology-lab.github.io/projects/arheroworkshop/index.
 header:
   teaser: 'publications/ribeiroskreinig_vrw22.jpg'
 date: 2022-04-20
+news_icon: guitar
 venue: 'IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)'
 paperurl: 'https://immersive-technology-lab.github.io/projects/arheroworkshop/assets/vrw22_skreinig_paper.pdf'
 slidesurl: 'https://immersive-technology-lab.github.io/projects/arheroworkshop/assets/vrw22_skreinig_slides.pdf'

@@ -5,6 +5,7 @@ category: co_author
 pubtype: conference
 permalink: /publication/neuroadaptive-ar-piano-tutorials
 date: 2023-10-25
+news_icon: brain
 venue: 'IEEE International Conference on Metrology for eXtended Reality, Artificial Intelligence and Neural Engineering (MetroXRAINE)'
 header:
   teaser: 'publications/metroxraine2023_1.jpg'

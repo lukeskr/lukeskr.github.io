@@ -5,6 +5,8 @@ type: "Live demo"
 permalink: /talks/magnification-lenses-demo-ozchi-2026
 venue: "OzCHI 2026: 38th Australian Computer Human Interaction Conference, Adelaide University, Adelaide, Australia"
 date: 2026-11-23
+news_icon: magnifying-glass-plus
+news: "Live demo of **AR Magnification Lenses for Small-Scale Instructions** at OzCHI 2026 in Adelaide."
 location: "OzCHI 2026"
 photos:
   - image: talks/ozchi1.jpg

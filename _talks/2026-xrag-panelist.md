@@ -5,6 +5,8 @@ type: "Invited Panelist"
 permalink: /talks/xrag-26-ismar-2026
 venue: "IEEE International Symposium on Mixed and Augmented Reality (ISMAR 2026)"
 date: 2026-10-13
+news_icon: robot
+news: "Invited panelist at **XRAG'26**, the 1st International Workshop on Agentic AI for Extended Reality at ISMAR 2026."
 location: "Bari, Italy"
 photos:
   - image: talks/xrag1.jpg

@@ -5,6 +5,7 @@ type: "Student supervision"
 permalink: /teaching/graduate-student-advisor
 venue: "Graz University of Technology"
 date: 2026-07-01
+news_exclude: true
 location: "Graz, Austria"
 excerpt: "Advised a graduate student developing an immersive tutorial authoring system for a standalone head-mounted display."
 ---

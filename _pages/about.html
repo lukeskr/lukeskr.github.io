@@ -52,24 +52,7 @@ redirect_from:
   <p class="home-more"><a href="{{ base_path }}/publications/">All publications <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
 </section>
 
-{%- if site.data.news -%}
-<section class="home-section">
-  <h2 class="home-section__title">News</h2>
-  <ol class="news-list">
-    {%- for item in site.data.news -%}
-      {%- capture news_href -%}{% if item.link %}{% if item.link contains "://" %}{{ item.link }}{% else %}{{ base_path }}{{ item.link }}{% endif %}{% endif %}{%- endcapture -%}
-      <li class="news-item reveal{% if forloop.index > 4 %} news-item--extra{% endif %}">
-        <span class="news-item__icon" aria-hidden="true"><i class="fas fa-{{ item.icon | default: 'circle' }}"></i></span>
-        <time class="news-item__date" datetime="{{ item.date | date_to_xmlschema }}">{% if item.date_label %}{{ item.date_label }}{% else %}{{ item.date | date: "%b %Y" }}{% endif %}</time>
-        <span class="news-item__text">{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if news_href != "" %} <a class="news-item__link" href="{{ news_href }}" aria-label="More about this item"><i class="fas fa-arrow-right" aria-hidden="true"></i></a>{% endif %}</span>
-      </li>
-    {%- endfor -%}
-  </ol>
-  {%- if site.data.news.size > 4 -%}
-  <button type="button" class="news-toggle" data-news-toggle hidden aria-expanded="false">Show all news</button>
-  {%- endif -%}
-</section>
-{%- endif -%}
+{% include news-feed.html %}
 
 <section class="home-section reveal">
   <h2 class="home-section__title">Research interests</h2>

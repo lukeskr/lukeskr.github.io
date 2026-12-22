@@ -8,6 +8,7 @@ link: 'https://immersive-technology-lab.github.io/projects/guitarhero/index.html
 header:
   teaser: 'publications/ribeiroskreinig_tvcg23.jpg'
 date: 2023-09-29
+news_icon: guitar
 venue: 'IEEE Transactions on Visualization and Computer Graphics (TVCG), Special Issue IEEE ISMAR'
 paperurl: 'https://immersive-technology-lab.github.io/projects/guitarhero/assets/ribeiroskreinig_tvcg23_paper.pdf'
 doi: '10.1109/TVCG.2023.3320266'

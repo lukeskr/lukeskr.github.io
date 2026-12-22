@@ -7,7 +7,8 @@ permalink: /publication/ar-action-summaries-repetitive-tasks
 link: 'https://immersive-technology-lab.github.io/projects/actionsummaries/index.html'
 header:
   teaser: 'publications/ribeiroskreinig_ismara26.jpg'
-date: 2026-10-01
+date: 2026-12-31
+news_icon: list-check
 venue: 'IEEE International Symposium on Mixed and Augmented Reality Abstracts and Workshops (ISMAR-Adjunct)'
 paperurl: 'https://immersive-technology-lab.github.io/projects/actionsummaries/assets/ribeiroskreinig_ismara26_poster.pdf'
 doi: '10.1109/ISMAR-Adjunct73196.2026.00190'

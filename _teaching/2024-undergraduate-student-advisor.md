@@ -5,6 +5,7 @@ type: "Student supervision"
 permalink: /teaching/undergraduate-student-advisor
 venue: "Graz University of Technology"
 date: 2024-09-01
+news_exclude: true
 location: "Graz, Austria"
 excerpt: "Advised an undergraduate student developing procedural AR piano instructions for Magic Leap 2."
 ---

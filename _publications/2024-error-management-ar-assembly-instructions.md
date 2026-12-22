@@ -8,6 +8,7 @@ link: 'https://immersive-technology-lab.github.io/projects/errormanagement/index
 header:
   teaser: 'publications/stanescu_ismar24.png'
 date: 2024-11-28
+news_icon: triangle-exclamation
 venue: 'IEEE International Symposium on Mixed and Augmented Reality (ISMAR)'
 paperurl: 'https://immersive-technology-lab.github.io/projects/errormanagement/assets/ismar24_stanescu.pdf'
 doi: '10.1109/ISMAR62088.2024.00084'

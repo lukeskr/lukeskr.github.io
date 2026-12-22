@@ -5,6 +5,8 @@ type: "Professional development"
 permalink: /teaching/ar-vr-training-program
 venue: "Western Pacific University"
 date: 2026-11-01
+news_icon: chalkboard-user
+news: "Part of the teaching team for a five-day **AR/VR professional development program** at Western Pacific University, Ialibu, Papua New Guinea."
 location: "Ialibu, Papua New Guinea"
 excerpt: "Teaching Team member for a five-day AR/VR professional development program for academic staff."
 ---

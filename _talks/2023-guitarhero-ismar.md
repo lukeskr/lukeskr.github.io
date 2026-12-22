@@ -5,6 +5,8 @@ type: "Conference presentation"
 permalink: /talks/guitarhero-ismar-2023
 venue: "IEEE International Symposium on Mixed and Augmented Reality (ISMAR), Sydney, Australia"
 date: 2023-10-17
+news_icon: guitar
+news: "Presented **guitARhero** (TVCG, ISMAR special issue) at ISMAR 2023 in Sydney, Australia."
 location: "ISMAR 2023"
 photos:
   - image: talks/ismar2023_1.jpg

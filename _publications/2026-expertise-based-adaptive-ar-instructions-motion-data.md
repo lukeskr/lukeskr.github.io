@@ -7,7 +7,8 @@ permalink: /publication/expertise-based-adaptive-ar-instructions-motion-data
 link: 'https://immersive-technology-lab.github.io/projects/expertisedetection/index.html'
 header:
   teaser: 'publications/kaimel_ismara26.jpg'
-date: 2026-10-01
+date: 2026-12-31
+news_icon: person-running
 venue: 'IEEE International Symposium on Mixed and Augmented Reality Abstracts and Workshops (ISMAR-Adjunct)'
 paperurl: 'https://immersive-technology-lab.github.io/projects/expertisedetection/assets/kaimel_ismara26_poster.pdf'
 doi: '10.1109/ISMAR-Adjunct73196.2026.00196'

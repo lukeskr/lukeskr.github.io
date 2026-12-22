@@ -8,6 +8,7 @@ link: 'https://immersive-technology-lab.github.io/projects/smallparts/index.html
 header:
   teaser: 'publications/ribeiroskreinig_ismar26.jpg'
 date: 2026-11-09
+news_icon: magnifying-glass-plus
 venue: 'IEEE International Symposium on Mixed and Augmented Reality (ISMAR)'
 paperurl: 'https://immersive-technology-lab.github.io/projects/smallparts/assets/ribeiroskreinig_ismar26_paper.pdf'
 doi: '10.1109/ISMAR70079.2026.00049'

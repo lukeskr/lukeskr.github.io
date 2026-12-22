@@ -8,6 +8,7 @@ link: 'https://immersive-technology-lab.github.io/projects/industrialauthoring/i
 header:
   teaser: 'publications/ribeiroskreinig_ismar24.jpg'
 date: 2024-11-28
+news_icon: industry
 venue: 'IEEE International Symposium on Mixed and Augmented Reality (ISMAR)'
 paperurl: 'https://immersive-technology-lab.github.io/projects/industrialauthoring/assets/ribeiroskreinig_ismar24_paper.pdf'
 doi: '10.1109/ISMAR62088.2024.00146'

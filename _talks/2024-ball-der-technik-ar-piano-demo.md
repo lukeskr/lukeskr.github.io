@@ -5,6 +5,8 @@ type: "Live demo"
 permalink: /talks/ar-piano-tutor-ball-der-technik-2024
 venue: "Ball der Technik 2024, Congress Graz, Graz, Austria"
 date: 2024-01-26
+news: "Live demo of an **AR Piano Tutor** with a display-based magic mirror at the Ball der Technik 2024 in Graz."
+news_icon: music
 location: "Ball der Technik 2024"
 photos:
   - image: talks/balldertechnik1.jpg
