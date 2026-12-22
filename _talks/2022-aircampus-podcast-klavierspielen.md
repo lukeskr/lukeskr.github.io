@@ -8,7 +8,7 @@ date: 2022-05-16
 news_icon: podcast
 location: "Graz, Austria"
 link: "https://open.spotify.com/episode/1nmPvCqlvt0v0E9ugJej1B"
-excerpt: "Featured in the AirCampus Graz podcast episode on TU Graz's augmented reality piano project, which uses a video pass-through HMD to let people play the piano without lessons."
+excerpt: "Featured in the AirCampus Graz podcast episode on TU Graz's augmented reality piano project, which uses a video pass-through HMD to help people play the piano."
 news: "Featured in the **AirCampus Graz** podcast episode *Klavierspielen 2.0* on our AR piano tutor."
 ---
 

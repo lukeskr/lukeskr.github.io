@@ -18,7 +18,7 @@ General rules:
 
 ## Talks: `_talks/`
 
-Shown on `/talks/`. Talks whose `type` contains the word `Invited` are listed under "Invited talks & panels"; all others go under "Conference presentations & demos".
+Shown on `/talks/` as a single list, newest first, with a search box and filter buttons (Talks, Demos, Presentations). The `type` is shown as a label on each talk and decides its filter: a type containing "demo" is a Demo, one containing "presentation" is a Presentation, and anything else (invited talks, panels, podcasts) is a Talk. To override this, set `talk_category: talk`, `demo` or `presentation`.
 
 ```yaml
 ---

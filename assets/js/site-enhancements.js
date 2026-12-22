@@ -109,13 +109,17 @@
     });
   }
 
-  /* ---------- Publication filters ---------- */
+  /* ---------- Publication and talk filters ---------- */
+  // The toolbar can set data-items (CSS selector of the cards) and data-noun
+  // (plural word for the count); the defaults suit the publications page.
   function initPubFilters() {
     var toolbar = document.querySelector("[data-pub-toolbar]");
     if (!toolbar) return;
     toolbar.hidden = false;
 
-    var cards = document.querySelectorAll(".publication-card");
+    var itemSel = toolbar.getAttribute("data-items") || ".publication-card";
+    var noun = toolbar.getAttribute("data-noun") || "publications";
+    var cards = document.querySelectorAll(itemSel);
     var groups = document.querySelectorAll(".publication-group");
     var search = toolbar.querySelector(".pub-search");
     var buttons = toolbar.querySelectorAll(".pub-filter");
@@ -123,10 +127,10 @@
     var empty = document.querySelector(".pub-empty");
     var activeType = "all";
 
-    // Hide filter buttons for types that have no publications.
+    // Hide filter buttons for types that have no items.
     Array.prototype.forEach.call(buttons, function (b) {
       var f = b.getAttribute("data-filter");
-      if (f !== "all" && !document.querySelector('.publication-card[data-type="' + f + '"]')) b.hidden = true;
+      if (f !== "all" && !document.querySelector(itemSel + '[data-type="' + f + '"]')) b.hidden = true;
     });
 
     function apply() {
@@ -144,7 +148,7 @@
         g.hidden = !g.querySelector(".publication-card:not([hidden])");
       });
       count.textContent = shown === cards.length
-        ? cards.length + " publications"
+        ? cards.length + " " + noun
         : "Showing " + shown + " of " + cards.length;
       if (empty) empty.hidden = shown !== 0;
     }

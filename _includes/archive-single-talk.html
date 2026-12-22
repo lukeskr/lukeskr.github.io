@@ -19,7 +19,17 @@
   {% assign title = post.title %}
 {% endif %}
 
-<div class="{{ include.type | default: "list" }}__item talk-item{% if thumb != "" %} talk-item--thumb{% endif %}">
+{%- comment -%} Filter category: talk_category from front matter, otherwise demo / presentation / talk from the type. {%- endcomment -%}
+{%- assign talk_type_lc = post.type | downcase -%}
+{%- if post.talk_category -%}{%- assign talk_cat = post.talk_category -%}
+{%- elsif talk_type_lc contains "demo" -%}{%- assign talk_cat = "demo" -%}
+{%- elsif talk_type_lc contains "presentation" -%}{%- assign talk_cat = "presentation" -%}
+{%- else -%}{%- assign talk_cat = "talk" -%}{%- endif -%}
+{%- assign talk_year = post.date | date: "%Y" -%}
+
+<div class="{{ include.type | default: "list" }}__item talk-item{% if thumb != "" %} talk-item--thumb{% endif %}"
+     data-type="{{ talk_cat }}"
+     data-search="{{ post.title | append: ' ' | append: post.type | append: ' ' | append: post.venue | append: ' ' | append: post.location | append: ' ' | append: post.excerpt | append: ' ' | append: talk_year | strip_html | downcase | escape }}">
   <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
     {% if thumb != "" %}
       <a class="talk-item__thumb" href="{{ base_path }}{{ post.url }}" tabindex="-1" aria-hidden="true">

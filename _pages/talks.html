@@ -5,19 +5,22 @@ permalink: /talks/
 author_profile: true
 ---
 
-{% assign sorted_talks = site.talks | sort: "date" | reverse %}
-{% assign invited_talks = sorted_talks | where_exp: "post", "post.type contains 'Invited'" %}
+<div class="pub-toolbar" data-pub-toolbar data-items=".talk-item" data-noun="talks &amp; presentations" hidden>
+  <label class="sr-only" for="pub-search">Search talks</label>
+  <input type="search" id="pub-search" class="pub-search" placeholder="Search titles, venues, places, years…" autocomplete="off">
+  <div class="pub-filters" role="group" aria-label="Filter by talk type">
+    <button type="button" class="pub-filter is-active" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="pub-filter" data-filter="talk" aria-pressed="false">Talks</button>
+    <button type="button" class="pub-filter" data-filter="demo" aria-pressed="false">Demos</button>
+    <button type="button" class="pub-filter" data-filter="presentation" aria-pressed="false">Presentations</button>
+  </div>
+  <p class="pub-count" aria-live="polite"></p>
+</div>
 
-{% if invited_talks.size > 0 %}
-<h2>Invited talks &amp; panels</h2>
-{% for post in invited_talks %}
+{% assign sorted_talks = site.talks | sort: "date" | reverse %}
+
+{% for post in sorted_talks %}
   {% include archive-single-talk.html %}
 {% endfor %}
-{% endif %}
 
-<h2>Conference presentations &amp; demos</h2>
-{% for post in sorted_talks %}
-  {% unless post.type contains 'Invited' %}
-    {% include archive-single-talk.html %}
-  {% endunless %}
-{% endfor %}
+<p class="pub-empty" hidden>No talks match that search.</p>
