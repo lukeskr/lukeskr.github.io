@@ -17,4 +17,4 @@ header:
 excerpt: "Presentation of publication on interactive augmented reality guitar tutorials."
 ---
 
-Presented at ISMAR 2023.
+Presentation of publication on interactive augmented reality guitar tutorials at ISMAR 2023 in Sydney, Australia.

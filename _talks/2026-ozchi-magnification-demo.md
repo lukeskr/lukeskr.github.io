@@ -20,6 +20,6 @@ header:
 excerpt: "Live demonstration of AR magnification lenses for small-scale assembly instructions (Demo 8)."
 ---
 
-Live demo at the OzCHI 2026 demonstrations session (Demo 8) on 23 November 2026 at Adelaide University's City East Campus, cohosted by Ana Stanescu. 
+Live demo at the OzCHI 2026 demonstrations session (Demo 8) on 23 November 2026 at Adelaide University's City East Campus, cohosted by [Ana Stanescu](https://scholar.google.com/citations?user=iD4Pco8AAAAJ). 
 
 Visitors were tasked with disassembling a projector mainboard, where small screws were augmented and magnified using AR magnification lenses, based on our [ISMAR 2026 paper]({{ '/publication/magnification-lenses-small-scale-ar-instructions' | relative_url }}).
