@@ -18,5 +18,10 @@ var addressPoints = [
     "Magnification Lenses for Small-Scale Augmented Reality Instructions<br />IEEE International Symposium on Mixed and Augmented Reality (ISMAR), Bari, Italy; ISMAR 2026",
     45.4374733,
     12.355928
+  ],
+  [
+    "Klavierspielen 2.0 (Playing Piano 2.0)<br />AirCampus Graz, podcast of the Graz universities; Graz, Austria",
+    47.0708678,
+    15.4382786
   ]
 ];
