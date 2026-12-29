@@ -7,6 +7,8 @@ venue: "AirCampus Graz, podcast of the Graz universities"
 date: 2022-05-16
 news_icon: podcast
 location: "Graz, Austria"
+photos:
+  - image: "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f0690967ecf743d284b16c254"
 link: "https://open.spotify.com/episode/1nmPvCqlvt0v0E9ugJej1B"
 excerpt: "Podcast episode on my augmented reality piano tutor, which uses a video pass-through HMD to guide beginners through a piece."
 news: "Featured in the **AirCampus Graz** podcast episode *Klavierspielen 2.0* on my AR piano tutor."
