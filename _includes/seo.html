@@ -8,11 +8,15 @@
   {% assign canonical_url = page.url | replace: "/index.html", "/" | prepend: seo_url %}
 {% endif %}
 
+{% comment %} Only the page title is markdownified; the separator is added afterwards, as kramdown would parse "|" as a table. {% endcomment %}
 {% if page.title %}
-  {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
+  {% assign seo_title = page.title | markdownify | strip_html | strip_newlines | escape_once %}
+  {% assign seo_site_title = site.title | escape_once %}
+  {% assign seo_title = seo_title | append: " " | append: site.title_separator | append: " " | append: seo_site_title %}
 {% endif %}
-{% if seo_title %}
-  {% assign seo_title = seo_title | markdownify | strip_html | strip_newlines | escape_once %}
+{% comment %} Optional full <title> override from front matter, also not markdownified. {% endcomment %}
+{% if page.seo_title %}
+  {% assign seo_title = page.seo_title | escape_once %}
 {% endif %}
 <title>{{ seo_title | default: site.title }}{% if paginator %}{% unless paginator.page == 1 %} {{ site.title_separator }} {{ site.data.ui-text[site.locale].page | default: "Page" }} {{ paginator.page }}{% endunless %}{% endif %}</title>
 

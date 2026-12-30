@@ -1,5 +1,6 @@
 ---
 title: "Magnification Lenses for Small-Scale Augmented Reality Instructions"
+seo_title: "AR Magnification Lenses Talk at ISMAR 2026 | Lucchas Ribeiro Skreinig"
 collection: talks
 type: "Conference presentation"
 permalink: /talks/magnification-lenses-ismar-2026

@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "CV"
+seo_title: "Curriculum Vitae (CV) | Lucchas Ribeiro Skreinig"
 permalink: /cv/
 author_profile: true
 redirect_from:

@@ -1,5 +1,6 @@
 ---
 title: "guitARhero: Interactive Augmented Reality Guitar Tutorials"
+seo_title: "guitARhero Talk at ISMAR 2023 | Lucchas Ribeiro Skreinig"
 collection: talks
 type: "Conference presentation"
 permalink: /talks/guitarhero-ismar-2023

@@ -1,5 +1,6 @@
 ---
 title: "Immersive Authoring by Demonstration of Industrial Procedures"
+seo_title: "Immersive Authoring Talk at ISMAR 2024 | Lucchas Ribeiro Skreinig"
 collection: talks
 type: "Conference presentation"
 permalink: /talks/immersive-authoring-ismar-2024

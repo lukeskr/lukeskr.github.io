@@ -10,7 +10,7 @@
 locale                   : "en-US"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
 title                    : "Lucchas Ribeiro Skreinig"
-title_separator          : "-"
+title_separator          : "|"
 name                     : &name "Lucchas Ribeiro Skreinig"
 description              : &description "Research in mixed reality, interactive systems, computer vision and computer graphics"
 url                      : https://lukeskr.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
